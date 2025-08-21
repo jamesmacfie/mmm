@@ -2,12 +2,20 @@
 
 A Python application that uses computer vision to count M&Ms and Skittles in photos, built with Streamlit and powered by multiple detection algorithms.
 
+Built by Claude Code. This is just me playing around with an idea and seeing how far it could go. I haven't looked at the code.
+
+![Screenshot of the app](./screenshot.png)
+
 ## Features
 
 ### 🎯 Multiple Detection Methods
 - **Simple Circle Detection**: Fast detection using OpenCV's HoughCircles
 - **Hybrid Approach**: Enhanced accuracy combining circle detection with contour analysis
 - **YOLO Detection**: AI-powered detection using YOLOv8 for highest accuracy
+- **Sobel Edge Detection**: Edge-based detection using Sobel operators
+- **Sobel Circle Detection**: Combines Sobel edge detection with circle finding
+- **Flood Fill Detection**: Region-based detection using flood fill algorithm
+- **Marker Distance Detection**: Uses distance transform and watershed algorithm
 
 ### 🌈 Color Classification
 Automatically identifies and counts candies by color:
@@ -34,7 +42,7 @@ Automatically identifies and counts candies by color:
 
 1. **Clone and navigate to the project:**
 ```bash
-cd mmm-counter
+cd mmm
 ```
 
 2. **Create and activate virtual environment:**
@@ -52,7 +60,6 @@ pip install -r requirements.txt
 
 1. **Start the application:**
 ```bash
-cd src
 streamlit run app.py
 ```
 
@@ -99,6 +106,26 @@ streamlit run app.py
 - Fallback to circle detection for candy-specific analysis
 - Best for: Highest accuracy, handles complex scenes
 
+#### Sobel Edge Detection
+- Uses Sobel operators to detect edges
+- Good for candies with clear boundaries
+- Best for: Images with strong edge contrast
+
+#### Sobel Circle Detection
+- Combines Sobel edge detection with Hough circle transform
+- Enhanced edge-based circle finding
+- Best for: Well-defined circular candies
+
+#### Flood Fill Detection
+- Region growing algorithm
+- Identifies connected components
+- Best for: Separated candies with uniform colors
+
+#### Marker Distance Detection
+- Uses distance transform and watershed segmentation
+- Effective for separating touching objects
+- Best for: Clustered or touching candies
+
 ### Color Classification
 - Converts images to HSV color space for robust color detection
 - Predefined color ranges optimized for common candy colors
@@ -107,18 +134,22 @@ streamlit run app.py
 ## Project Structure
 
 ```
-mmm-counter/
-├── src/
-│   ├── app.py                 # Main Streamlit application
-│   ├── detectors/
-│   │   ├── circle_detector.py    # Basic circle detection
-│   │   ├── hybrid_detector.py    # Enhanced hybrid approach
-│   │   └── yolo_detector.py      # YOLO-based detection
-│   └── utils/
-├── models/                    # YOLO model storage
-├── venv/                     # Virtual environment
-├── requirements.txt          # Python dependencies
-└── README.md                # This file
+mmm/
+├── app.py                        # Main Streamlit application
+├── detectors/
+│   ├── __init__.py
+│   ├── circle_detector.py       # Basic circle detection
+│   ├── hybrid_detector.py       # Enhanced hybrid approach
+│   ├── yolo_detector.py         # YOLO-based detection
+│   ├── sobel_detector.py        # Sobel edge detection
+│   ├── sobel_circle_detector.py # Sobel + circle detection
+│   ├── flood_fill_detector.py   # Flood fill segmentation
+│   └── marker_distance_detector.py # Watershed segmentation
+├── test_detectors.py            # Test suite for detectors
+├── yolov8n.pt                   # YOLO model file
+├── venv/                        # Virtual environment
+├── requirements.txt             # Python dependencies
+└── README.md                    # This file
 ```
 
 ## Dependencies
